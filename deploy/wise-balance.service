@@ -1,0 +1,30 @@
+# systemd unit for wise-balance on the Hetzner VPS.
+# Install: copy to /etc/systemd/system/wise-balance.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now wise-balance
+# Edit the env file at /etc/wise-balance.env (see deploy/wise-balance.env.example).
+
+[Unit]
+Description=wise-balance (Wise balance viewer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wise-balance
+Group=wise-balance
+# Build with: go build -o /opt/wise-balance/wise-balance ./...
+ExecStart=/opt/wise-balance/wise-balance
+EnvironmentFile=/etc/wise-balance.env
+Restart=on-failure
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/wise-balance
+
+[Install]
+WantedBy=multi-user.target

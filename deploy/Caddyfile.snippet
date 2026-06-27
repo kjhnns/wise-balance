@@ -1,0 +1,7 @@
+# Add to your VPS Caddyfile. Caddy terminates TLS (auto HTTPS) and reverse
+# proxies to the local wise-balance process. Replace the host placeholder.
+
+wise.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}
