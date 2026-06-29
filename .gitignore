@@ -1,0 +1,12 @@
+# Compiled binary
+/wise-balance
+wise-balance
+
+# Local env / secrets - NEVER commit real values
+*.env
+.env
+/etc/wise-balance.env
+
+# Editor / OS cruft
+.DS_Store
+*.swp
